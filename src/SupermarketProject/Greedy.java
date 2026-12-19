@@ -12,10 +12,8 @@ public class Greedy {
                 DataProduk.getDaftarAwal()
         );
 
-        daftarProduk.sort(
-                Comparator.comparingInt(p -> p.harga)
-        );
-
+        daftarProduk = Sorting.bubbleSortByHarga(daftarProduk);
+        
         StringBuilder hasil = new StringBuilder();
 
         int sisaBudget = budget;
@@ -27,31 +25,18 @@ public class Greedy {
 
         for (Produk produk : daftarProduk) {
 
-            if (produk.stok <= 0) {
+            if (produk.stok <= 0 || produk.harga > sisaBudget) {
                 continue;
             }
 
-            int jumlah = sisaBudget / produk.harga;
+            hasil.append(produk.nama)
+                    .append(" x 1 = Rp")
+                    .append(produk.harga)
+                    .append("\n");
 
-            if (jumlah > produk.stok) {
-                jumlah = produk.stok;
-            }
-
-            if (jumlah > 0) {
-
-                int subtotal = jumlah * produk.harga;
-
-                hasil.append(produk.nama)
-                        .append(" x ")
-                        .append(jumlah)
-                        .append(" = Rp")
-                        .append(subtotal)
-                        .append("\n");
-
-                totalBelanja += subtotal;
-                sisaBudget -= subtotal;
-                jumlahProduk += jumlah;
-            }
+            totalBelanja += produk.harga;
+            sisaBudget -= produk.harga;
+            jumlahProduk++;
         }
 
         hasil.append("\nTotal Produk: ")
